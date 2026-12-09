@@ -1,0 +1,11 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Outils
+node_modules/
+*.log
+
+# Vidéos brutes (non compressées) : gardez-les hors du dépôt
+videos/brutes/

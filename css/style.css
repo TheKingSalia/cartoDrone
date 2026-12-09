@@ -1,0 +1,38 @@
+/* =========================================================
+   CartoDrone — feuille de style (À ÉCRIRE)
+   Une seule feuille pour toutes les pages.
+
+   Règle du brief : aucun framework ni bibliothèque CSS
+   (pas de Bootstrap, Tailwind, Bulma…).
+
+   Conseils :
+   - partez de VOTRE maquette : couleurs, polices, espacements ;
+   - déclarez votre charte graphique en variables dans :root
+     (--couleur-principale, --police-titres…) et réutilisez-les ;
+   - écrivez d'abord pour le téléphone (mobile first), puis ajoutez
+     vos points de rupture dans la section RESPONSIVE
+     avec @media (min-width: …) ;
+   - respectez « réduire les animations » (prefers-reduced-motion) ;
+   - les classes ajoutées par le JavaScript (.ouvert, .actif…)
+     sont listées ici, en commentaire, pour s'y retrouver.
+   ========================================================= */
+
+/* ===== VARIABLES : charte graphique ===== */
+
+
+/* ===== BASE ===== */
+
+
+/* ===== EN-TÊTE ET MENU ===== */
+
+
+/* ===== CONTENU ===== */
+
+
+/* ===== FORMULAIRES ===== */
+
+
+/* ===== PIED DE PAGE ===== */
+
+
+/* ===== RESPONSIVE ===== */
