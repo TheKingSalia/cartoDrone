@@ -9,35 +9,54 @@
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
-<body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
+<body class="pageInterieure">
+  <header id="enTete" class="enTete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <button id="boutonMenu" class="boutonMenu" type="button" aria-expanded="false">Menu</button>
+
+    <nav class="menuPrincipal" aria-label="Menu principal">
+      <ul class="liensGauche">
         <li><a href="cartographie.html" aria-current="page">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
+        <li><a href="fosse.html">Fosse</a></li>
+        <li><a href="analyses.html">Analyses</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
+      </ul>
+      <ul class="liensDroite">
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <h1>Cartographie de la parcelle par drone</h1>
+  <div id="voileMenu" class="voileMenu"></div>
 
-    <!-- TODO :
-      Expliquez comment la parcelle a été cartographiée avec un drone et un GPS :
-      planification de la mission, collecte, traitement, carte obtenue et surface.
-      Ajoutez votre capsule vidéo et au moins un lien vers une ressource web fiable.
-      Le détail complet va dans docs/rapport-cartographie.md.
-    -->
+  <main class="contenuPage">
+    <div class="enTetePage apparait">
+      <h1>La parcelle<br>vue du ciel</h1>
+      <p>Mission, collecte et traitement des images prises par drone.</p>
+    </div>
+    <div class="grandePhoto photoCarte apparait" role="img" aria-label="Carte de la parcelle obtenue avec les photos du drone (orthomosaïque)"></div>
+
+    <section class="blocDouble apparait">
+      <div class="blocTexte">
+        <h2>Du vol à la carte</h2>
+        <p>Planification du vol, prise de vues, points GPS et assemblage des photos.</p>
+        <p class="infoSurface">Surface mesurée : <span id="surfaceParcelle">—</span> ha</p>
+        <a class="boutonTerre" href="https://www.ign.fr/" target="_blank" rel="noopener">Consulter la ressource</a>
+      </div>
+      <div class="capsule">
+        <video controls preload="metadata" aria-label="Capsule vidéo : la cartographie de la parcelle par drone">
+          <source src="../videos/cartographie.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="piedPage">
+    <p class="logoPied">CartoDrone</p>
+    <p class="textePied">Brief 3, décembre 2026. Salia Abdallah Kamagate</p>
   </footer>
+
+  <button id="boutonHaut" class="boutonHaut" type="button">Haut de page</button>
 </body>
 </html>

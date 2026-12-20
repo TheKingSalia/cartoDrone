@@ -9,35 +9,88 @@
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
-<body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
+<body class="pageInterieure">
+  <header id="enTete" class="enTete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <button id="boutonMenu" class="boutonMenu" type="button" aria-expanded="false">Menu</button>
+
+    <nav class="menuPrincipal" aria-label="Menu principal">
+      <ul class="liensGauche">
         <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html" aria-current="page">Analyses du sol</a></li>
+        <li><a href="fosse.html">Fosse</a></li>
+        <li><a href="analyses.html" aria-current="page">Analyses</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
+      </ul>
+      <ul class="liensDroite">
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <h1>Analyses du sol</h1>
+  <div id="voileMenu" class="voileMenu"></div>
 
-    <!-- TODO :
-      Présentez les analyses physico-chimiques de vos échantillons (pH, azote,
-      phosphore, potassium, matière organique…) : méthode, résultats, interprétation.
-      Ajoutez au moins un lien vers une ressource web fiable.
-      Ces résultats sont aussi ceux de analyseSol dans js/donnees.js.
-    -->
+  <main class="contenuPage">
+    <div class="enTetePage apparait">
+      <h1>Ce que dit le sol</h1>
+      <p>Méthode, mesures et lecture des échantillons prélevés.</p>
+    </div>
+    <div class="grandePhoto photoAnalyses apparait" role="img" aria-label="Prélèvements de sol destinés aux analyses"></div>
+
+    <h2 class="titreSection apparait">Les résultats</h2>
+    <section class="analysesContenu apparait">
+      <table class="tableAnalyses">
+        <caption class="invisible">Résultats des analyses du sol de la parcelle</caption>
+        <thead class="invisible">
+          <tr><th scope="col">Mesure</th><th scope="col">Valeur</th><th scope="col">Interprétation</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">pH eau</th>
+            <td class="valeurAnalyse" data-champ="ph">—</td>
+            <td class="lectureAnalyse">Interprétation à compléter</td>
+          </tr>
+          <tr>
+            <th scope="row">Azote</th>
+            <td class="valeurAnalyse" data-champ="azote" data-unite="kg N/ha">—</td>
+            <td class="lectureAnalyse">Interprétation à compléter</td>
+          </tr>
+          <tr>
+            <th scope="row">Phosphore</th>
+            <td class="valeurAnalyse" data-champ="phosphore" data-unite="kg P2O5/ha">—</td>
+            <td class="lectureAnalyse">Interprétation à compléter</td>
+          </tr>
+          <tr>
+            <th scope="row">Potassium</th>
+            <td class="valeurAnalyse" data-champ="potassium" data-unite="kg K2O/ha">—</td>
+            <td class="lectureAnalyse">Interprétation à compléter</td>
+          </tr>
+          <tr>
+            <th scope="row">Matière organique</th>
+            <td class="valeurAnalyse" data-champ="matiereOrganique" data-unite="%">—</td>
+            <td class="lectureAnalyse">Interprétation à compléter</td>
+          </tr>
+          <tr>
+            <th scope="row">Texture</th>
+            <td class="valeurAnalyse" data-champ="texture">—</td>
+            <td class="lectureAnalyse">Interprétation à compléter</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <aside class="coteAnalyses">
+        <div class="illustrationAnalyse" role="img" aria-label="Illustration d'une analyse de sol en laboratoire"></div>
+        <p>Méthode et interprétation à rédiger après les mesures.</p>
+        <a class="boutonTerre" href="https://www.fao.org/soils-portal/en/" target="_blank" rel="noopener">Consulter la ressource</a>
+      </aside>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="piedPage">
+    <p class="logoPied">CartoDrone</p>
+    <p class="textePied">Brief 3, décembre 2026. Salia Abdallah Kamagate</p>
   </footer>
+
+  <button id="boutonHaut" class="boutonHaut" type="button">Haut de page</button>
 </body>
 </html>

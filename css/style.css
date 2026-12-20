@@ -36,3 +36,776 @@
 
 
 /* ===== RESPONSIVE ===== */
+
+
+@font-face{
+    font-family: "Geologica";
+    src: url(../fonts/Geologica-VariableFont.woff2);
+    font-weight: 100 900;
+}
+
+:root{
+    --brun: #2e1d12;
+    --fonce: #56321d;
+    --terre: #a4552d;
+    --gris: #d9d9d9;
+    --creme: #f4ebe5;
+    --clair: #f4e8e1;
+    --rose: #f3e6df;
+    --m: 48px;
+}
+*{ box-sizing: border-box; }
+
+body{
+    margin: 0;
+    color: var(--brun);
+    background: white;
+    font-family: "Geologica";
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 100%;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+button, input, select, textarea{ font-family: inherit; }
+h1, h2, h3{ font-weight: 300; margin: 0; }
+a{ color: inherit; text-decoration: none; }
+
+.enTete{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    background: var(--fonce);
+    padding: 12px var(--m) 0;
+}
+
+.logo{
+    display: block;
+    text-align: center;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 300;
+    color: white;
+}
+
+.menuPrincipal{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--terre);
+}
+
+.menuPrincipal ul{
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menuPrincipal a{
+    color: white;
+    font-size: 14px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+}
+.menuPrincipal a:hover, .menuPrincipal a[aria-current="page"]{ border-color: white; }
+.boutonMenu, .voileMenu, .carteClone, .cache{ display: none; }
+
+.sectionAccueil{
+    position: relative;
+    height: 100vh;
+    min-height: 520px;
+    background: var(--fonce);
+    color: white;
+    overflow: hidden;
+}
+
+.sectionVideo, .sectionVoile{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.sectionVideo{ object-fit: cover; animation: zoomLent 25s ease-in-out infinite alternate; }
+.sectionVoile{ background: rgba(46,29,18,0.4); }
+
+.sectionContenu{
+    position: absolute;
+    bottom: 56px;
+    left: var(--m);
+    right: var(--m);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.sectionContenu h1{
+    font-size: 62px;
+    line-height: 1.15;
+    animation: montee 1s ease-out;
+}
+.sectionContenu .boutonBlanc{ animation: apparition 1.2s ease-out 0.5s both; }
+
+.indiceScroll{
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    margin-left: -26px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: clignote 2.4s ease-in-out infinite;
+}
+
+.boutonBlanc, .boutonTerre{
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 40px;
+    transition: 0.3s;
+}
+
+.boutonBlanc{
+    background: white;
+    color: var(--brun);
+    padding: 14px 34px;
+}
+
+.boutonTerre{
+    background: var(--terre);
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    cursor: pointer;
+}
+.boutonBlanc:hover, .boutonTerre:hover, .boutonHaut:hover{ transform: translateY(-3px); }
+.boutonBlanc:hover{ box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+.boutonTerre:hover{ background: #8a4423; }
+
+.boutonHaut{
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 40;
+    background: white;
+    color: var(--brun);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 4px 18px rgba(46,29,18,0.3);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.carteImage, .grandePhoto, .photoHorizon, .cultureImage, .portrait, .photoContact{
+    background-color: var(--gris);
+    background-size: cover;
+    background-position: center;
+}
+.slide, .illustrationAnalyse, .illustrationRecolte{ background: var(--rose) no-repeat center / contain; }
+.sectionCategories{ padding: 70px var(--m) 80px; }
+
+.enTeteSection, .enTetePage{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.enTeteSection{ margin-bottom: 44px; }
+.enTeteSection h2{ font-size: 38px; line-height: 1.3; }
+.enTeteSection p, .enTetePage p{ width: 290px; margin: 8px 70px 0 0; }
+
+.listeCartes{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+.carteGrande{ grid-row: 1 / 3; }
+
+.carteImage{
+    height: 210px;
+    border-radius: 30px;
+    margin-bottom: 12px;
+    transition: transform 0.5s;
+}
+.carteGrande .carteImage{ height: 500px; border-radius: 48px; }
+.carte:hover .carteImage{ transform: scale(1.03); }
+.carte h3, .texteHorizon h3, .carteInfo h3{ font-size: 26px; }
+.carte h3{ transition: color 0.3s; }
+.carte:hover h3{ color: var(--terre); }
+.carte p{ margin: 2px 0 0 0; }
+.imageAerienne{ background-image: url(../images/aerienne.jpg); }
+.imageFosse{ background-image: url(../images/fosse.jpg); }
+.imageAnalyses{ background-image: url(../images/analyses.jpg); }
+
+.sectionOutil{
+    background: var(--terre);
+    color: white;
+    padding: 80px var(--m);
+}
+
+.outilContenu{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.outilTexte h2{
+    font-size: 46px;
+    line-height: 1.25;
+    margin-bottom: 28px;
+}
+.outilTexte p{ max-width: 320px; margin: 0 0 28px 0; }
+
+.carrousel{
+    width: 440px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 24px;
+}
+.pisteCarrousel{ display: flex; animation: defilement 18s ease-in-out infinite; }
+.pisteCarrousel:hover, .listeCartes:hover{ animation-play-state: paused; }
+.slide{ min-width: 100%; height: 320px; }
+.slideUn, .slideQuatre{ background-image: url(../images/illustrations/agriculture1.svg); }
+.slideDeux{ background-image: url(../images/illustrations/agriculture2.svg); }
+.slideTrois{ background-image: url(../images/illustrations/agriculture3.svg); }
+
+.piedPage{
+    margin-top: 80px;
+    min-height: 130px;
+    padding: 56px var(--m) 28px;
+    background-image: url(../images/formes/formePied.svg);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    color: white;
+    flex: 1;
+}
+
+.logoPied{
+    font-size: 24px;
+    font-weight: 300;
+    margin: 0;
+}
+.textePied{ font-size: 12px; margin: 4px 0 0 0; }
+
+.jsActif .apparait{
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+}
+.jsActif .apparait.visible{ opacity: 1; transform: none; }
+
+@keyframes defilement{
+    0%, 28%{ transform: translateX(0); }
+    33%, 61%{ transform: translateX(-100%); }
+    66%, 94%{ transform: translateX(-200%); }
+    100%{ transform: translateX(-300%); }
+}
+
+@keyframes zoomLent{
+    to{ transform: scale(1.08); }
+}
+
+@keyframes montee{
+    from{ opacity: 0; transform: translateY(40px); }
+}
+
+@keyframes apparition{
+    from{ opacity: 0; }
+}
+
+@keyframes clignote{
+    0%, 100%{ opacity: 0.3; }
+    50%{ opacity: 1; }
+}
+
+@keyframes ouvertureMenu{
+    from{ opacity: 0; transform: scale(0.94); }
+}
+.pageInterieure{ padding-top: 72px; }
+
+.invisible{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+.contenuPage{ padding: 40px var(--m) 0; }
+.enTetePage{ margin-bottom: 32px; }
+.enTetePage h1{ font-size: 50px; line-height: 1.2; }
+.enTetePage p{ margin-top: 10px; }
+.grandePhoto{ height: 380px; border-radius: 32px; }
+.photoCarte{ background-image: url(../images/carte.jpg); }
+.photoFosse{ background-image: url(../images/fosse-grande.jpg); }
+.photoAnalyses{ background-image: url(../images/analyses-grande.jpg); }
+.photoAPropos{ background-image: url(../images/terrain.jpg); }
+
+.blocDouble{
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    margin-top: 56px;
+}
+.blocTexte{ flex: 1; }
+.blocTexte h2{ font-size: 34px; margin-bottom: 12px; }
+.blocTexte p{ margin: 0 0 14px 0; max-width: 380px; }
+.infoSurface{ font-weight: 600; }
+
+.capsule, .portrait{
+    flex: 1;
+    height: 300px;
+    border-radius: 28px;
+}
+.capsule{ overflow: hidden; background: var(--gris); }
+
+.capsule video{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.portrait{ background-image: url(../images/portrait.jpg); }
+.titreSection{ font-size: 34px; margin: 64px 0 22px 0; }
+.sectionHorizons .titreSection{ margin-top: 70px; }
+
+.ligneHorizon{
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    margin-bottom: 18px;
+}
+
+.echantillon, .photoHorizon{
+    width: 300px;
+    height: 120px;
+    flex-shrink: 0;
+    border-radius: 24px;
+}
+.photoHorizon{ width: 260px; }
+.echantillonUn{ background: #cbb9a8; }
+.echantillonDeux{ background: #8f6e55; }
+.echantillonTrois{ background: #5a3b28; }
+.texteHorizon{ flex: 1; }
+.texteHorizon p{ margin: 2px 0 0 0; }
+.photoHorizon1{ background-image: url(../images/horizon1.jpg); }
+.photoHorizon2{ background-image: url(../images/horizon2.jpg); }
+.photoHorizon3{ background-image: url(../images/horizon3.jpg); }
+
+.analysesContenu{
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.tableAnalyses{
+    flex: 1;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.tableAnalyses th, .tableAnalyses td{
+    padding: 16px 22px;
+    text-align: left;
+    background: var(--creme);
+}
+.tableAnalyses tr:nth-child(even) th, .tableAnalyses tr:nth-child(even) td{ background: #faf5f1; }
+.tableAnalyses th{ font-weight: 600; border-radius: 16px 0 0 16px; }
+.tableAnalyses td:last-child{ border-radius: 0 16px 16px 0; }
+.valeurAnalyse{ font-size: 22px; font-weight: 300; }
+
+.lectureAnalyse{
+    color: var(--terre);
+    font-size: 13px;
+    text-align: right;
+}
+.coteAnalyses{ width: 330px; flex-shrink: 0; }
+.coteAnalyses p{ margin: 16px 0 14px 0; }
+
+.illustrationAnalyse{
+    height: 230px;
+    border-radius: 24px;
+    background-image: url(../images/illustrations/analyse.svg);
+}
+.enTeteCentre{ text-align: center; margin-bottom: 36px; }
+.enTeteCentre h1{ font-size: 46px; line-height: 1.2; }
+.enTeteCentre p{ margin: 12px 0 0 0; }
+
+.listeCultures{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.culture{
+    width: 180px;
+    padding: 6px;
+    background: none;
+    border: none;
+    color: var(--brun);
+    text-align: center;
+    cursor: pointer;
+}
+
+.cultureImage{
+    display: block;
+    width: 100%;
+    height: 210px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    transition: transform 0.4s, border-color 0.3s;
+}
+.culture:hover .cultureImage{ transform: translateY(-6px); }
+.culture.choisie .cultureImage{ border-color: var(--terre); }
+
+.cultureNom{
+    display: block;
+    margin-top: 10px;
+    font-size: 22px;
+    font-weight: 300;
+}
+.culture.choisie .cultureNom{ color: var(--terre); font-weight: 500; }
+.mais{ background-image: url(../images/cultures/mais.jpg); }
+.manioc{ background-image: url(../images/cultures/manioc.jpg); }
+.riz{ background-image: url(../images/cultures/riz.jpg); }
+.igname{ background-image: url(../images/cultures/igname.jpg); }
+.arachide{ background-image: url(../images/cultures/arachide.jpg); }
+
+.panneauResultat{
+    display: flex;
+    gap: 48px;
+    margin-top: 40px;
+    padding: 40px 44px;
+    background: var(--brun);
+    color: white;
+    border-radius: 32px;
+    animation: apparition 0.6s ease-out;
+}
+.resultatGauche{ width: 330px; flex-shrink: 0; }
+.resultatGauche h2{ font-size: 44px; }
+.resultatLatin{ font-style: italic; margin: 0; }
+
+.resultatVerdict{
+    display: inline-block;
+    margin: 22px 0 10px 0;
+    padding: 8px 20px;
+    border-radius: 30px;
+    background: white;
+    color: var(--brun);
+    font-size: 14px;
+    font-weight: 600;
+}
+.verdictAvecApports{ background: #e8c9b4; }
+.verdictNon{ background: var(--terre); color: white; }
+
+.resultatRaisons{
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+}
+.resultatNote{ font-size: 12px; opacity: 0.8; }
+
+.illustrationRecolte{
+    height: 140px;
+    margin-top: 18px;
+    border-radius: 20px;
+    background-color: rgba(255,255,255,0.1);
+    background-image: url(../images/illustrations/recolte.svg);
+}
+.resultatDroite{ flex: 1; }
+.tableApports{ width: 100%; border-collapse: collapse; }
+
+.tableApports th, .tableApports td{
+    padding: 18px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    text-align: right;
+}
+
+.tableApports thead th{
+    font-size: 13px;
+    font-weight: 400;
+    border-bottom-color: rgba(255,255,255,0.4);
+}
+.tableApports tbody th{ text-align: left; font-weight: 600; }
+.valeurHectare, .valeurParcelle{ font-size: 26px; font-weight: 300; }
+
+.cartesInfo{
+    display: flex;
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.carteInfo{
+    flex: 1;
+    padding: 24px 28px;
+    background: var(--clair);
+    border-radius: 24px;
+}
+.carteInfo p{ margin: 6px 0 0 0; }
+
+.pageContact{
+    display: flex;
+    gap: 56px;
+    padding-right: var(--m);
+}
+
+.photoContact{
+    width: 40%;
+    min-height: 640px;
+    flex-shrink: 0;
+    border-radius: 0 40px 40px 0;
+    background-image: url(../images/contact.jpg);
+}
+.coteFormulaire{ flex: 1; padding-top: 36px; }
+.coteFormulaire h1{ font-size: 46px; margin-bottom: 14px; }
+
+.formulaireContact label{
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.formulaireContact input, .formulaireContact select, .formulaireContact textarea{
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px 18px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background: var(--creme);
+    color: var(--brun);
+    font-size: 15px;
+}
+.formulaireContact textarea{ resize: vertical; }
+.formulaireContact input:focus, .formulaireContact select:focus, .formulaireContact textarea:focus{ outline: none; }
+.formulaireContact input:focus, .formulaireContact select:focus, .formulaireContact textarea:focus, .formulaireContact [aria-invalid="true"]{ border-color: var(--terre); }
+
+.erreurChamp{
+    min-height: 16px;
+    margin: 4px 0 0 0;
+    color: var(--terre);
+    font-size: 12px;
+}
+
+.compteur{
+    margin: 0 0 14px 0;
+    font-size: 12px;
+    text-align: right;
+}
+.boutonEnvoi{ margin-top: 6px; }
+
+.confirmationContact{
+    padding: 36px;
+    background: var(--clair);
+    border-radius: 24px;
+    animation: apparition 0.6s ease-out;
+}
+.confirmationContact h2{ font-size: 34px; margin-bottom: 8px; }
+
+@media (max-width: 1100px){
+    :root{ --m: 28px; }
+    .menuPrincipal ul{ gap: 18px; }
+    .sectionContenu h1{ font-size: 50px; }
+    .sectionCategories{ padding: 60px var(--m) 70px; }
+    .enTeteSection h2{ font-size: 32px; }
+    .enTeteSection p, .enTetePage p{ margin-right: 0; }
+    .carteGrande .carteImage{ height: 400px; }
+    .sectionOutil{ padding: 64px var(--m); }
+    .outilContenu{ gap: 32px; }
+    .outilTexte h2{ font-size: 38px; }
+    .carrousel{ width: 380px; }
+    .slide{ height: 280px; }
+    .contenuPage{ padding-top: 32px; }
+    .enTetePage h1{ font-size: 40px; }
+    .grandePhoto{ height: 300px; }
+    .blocDouble{ gap: 32px; }
+    .echantillon, .photoHorizon{ width: 200px; }
+    .analysesContenu{ gap: 28px; }
+    .coteAnalyses{ width: 270px; }
+    .culture{ width: 150px; }
+    .cultureImage{ height: 180px; }
+    .panneauResultat{ gap: 28px; padding: 32px 28px; }
+    .resultatGauche{ width: 280px; }
+    .pageContact{ gap: 36px; }
+}
+
+@media (max-width: 760px){
+    :root{ --m: 20px; }
+    .pageInterieure{ padding-top: 54px; }
+
+    .enTete{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 var(--m);
+        height: 54px;
+    }
+    .logo{ font-size: 22px; }
+
+    .boutonMenu{
+        display: block;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .voileMenu.ouvert{
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(46,29,18,0.55);
+        z-index: 45;
+    }
+
+    .menuPrincipal{
+        display: none;
+        position: fixed;
+        top: 10%;
+        left: 10%;
+        width: 80%;
+        height: 80%;
+        margin: 0;
+        padding: 0;
+        background: white;
+        border: none;
+        border-radius: 28px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+    }
+    .enTete.ouvert .menuPrincipal{ display: flex; animation: ouvertureMenu 0.3s ease-out; }
+
+    .menuPrincipal ul{
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .menuPrincipal a{
+        color: var(--brun);
+        font-size: 24px;
+        font-weight: 300;
+    }
+    .menuPrincipal a:hover, .menuPrincipal a[aria-current="page"]{ border-color: var(--terre); }
+
+    .sectionContenu{
+        bottom: 44px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+    .sectionContenu h1{ font-size: 38px; }
+    .indiceScroll{ display: none; }
+    .sectionCategories{ padding: 48px var(--m) 56px; }
+    .enTeteSection, .enTetePage{ flex-direction: column; }
+    .enTeteSection{ margin-bottom: 28px; }
+    .enTetePage{ margin-bottom: 22px; }
+    .enTeteSection h2{ font-size: 26px; }
+    .enTeteSection p, .enTetePage p{ width: auto; margin-top: 10px; }
+    .fenetreCartes{ overflow: hidden; }
+    .listeCartes{ display: flex; animation: defilement 18s ease-in-out infinite; }
+    .carte{ min-width: 100%; padding-right: 14px; }
+    .carteClone{ display: block; }
+    .carteImage, .carteGrande .carteImage{ height: 220px; border-radius: 24px; }
+    .sectionOutil{ padding: 48px var(--m); }
+
+    .outilContenu{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+    .outilTexte h2{ font-size: 32px; margin-bottom: 18px; }
+    .carrousel{ width: 100%; }
+    .slide{ height: 220px; }
+    .piedPage{ margin-top: 50px; padding: 44px var(--m) 24px;}
+
+    .boutonHaut{
+        right: 14px;
+        bottom: 14px;
+        padding: 10px 18px;
+    }
+    .contenuPage{ padding-top: 24px; }
+    .enTetePage h1{ font-size: 32px; }
+    .grandePhoto{ height: 220px; border-radius: 24px; }
+
+    .blocDouble{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        margin-top: 36px;
+    }
+    .blocTexte h2{ font-size: 28px; }
+    .capsule, .portrait{ height: 220px; flex: none; }
+    .titreSection{ font-size: 28px; margin: 44px 0 16px 0; }
+
+    .ligneHorizon{
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+    .echantillon, .photoHorizon{ width: 100%; }
+    .echantillon{ height: 50px; border-radius: 16px; }
+    .photoHorizon{ height: 160px; }
+    .texteHorizon{ flex: none; width: 100%; }
+    .analysesContenu{ flex-direction: column; gap: 28px; }
+    .tableAnalyses th, .tableAnalyses td{ padding: 12px; }
+    .valeurAnalyse{ font-size: 18px; }
+    .lectureAnalyse{ font-size: 11px; }
+    .coteAnalyses{ width: 100%; }
+    .enTeteCentre{ margin-bottom: 24px; }
+    .enTeteCentre h1{ font-size: 30px; }
+    .listeCultures{ gap: 6px; }
+    .culture{ width: 31%; padding: 4px; }
+    .cultureImage{ height: 120px; }
+    .cultureNom{ font-size: 16px; }
+
+    .panneauResultat{
+        flex-direction: column;
+        gap: 24px;
+        padding: 28px 20px;
+        border-radius: 24px;
+    }
+    .resultatGauche{ width: 100%; }
+    .resultatGauche h2{ font-size: 34px; }
+    .valeurHectare, .valeurParcelle{ font-size: 18px; }
+    .tableApports th, .tableApports td{ padding: 14px 4px; }
+    .cartesInfo{ flex-direction: column; gap: 14px; }
+
+    .pageContact{
+        flex-direction: column;
+        gap: 0;
+        padding-right: 0;
+    }
+
+    .photoContact{
+        width: 100%;
+        min-height: 200px;
+        border-radius: 0 0 28px 28px;
+    }
+    .coteFormulaire{ padding: 28px var(--m) 0; }
+    .coteFormulaire h1{ font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .sectionVideo, .pisteCarrousel, .listeCartes, .indiceScroll, .sectionContenu h1, .sectionContenu .boutonBlanc{ animation: none; }
+    .jsActif .apparait{ transition: none; }
+}

@@ -9,35 +9,81 @@
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
-<body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
+<body class="pageInterieure">
+  <header id="enTete" class="enTete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <button id="boutonMenu" class="boutonMenu" type="button" aria-expanded="false">Menu</button>
+
+    <nav class="menuPrincipal" aria-label="Menu principal">
+      <ul class="liensGauche">
         <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html" aria-current="page">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
+        <li><a href="fosse.html" aria-current="page">Fosse</a></li>
+        <li><a href="analyses.html">Analyses</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
+      </ul>
+      <ul class="liensDroite">
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <h1>La fosse pédologique</h1>
+  <div id="voileMenu" class="voileMenu"></div>
 
-    <!-- TODO :
-      Expliquez comment réaliser une fosse pédologique et décrivez les horizons
-      observés (profondeur, couleur, texture, structure, racines), avec vos photos,
-      votre capsule vidéo et au moins un lien vers une ressource web fiable.
-      Le détail complet va dans docs/rapport-fosse.md.
-    -->
+  <main class="contenuPage">
+    <div class="enTetePage apparait">
+      <h1>Sous nos pieds</h1>
+      <p>Réaliser une fosse pédologique et lire ses couches.</p>
+    </div>
+    <div class="grandePhoto photoFosse apparait" role="img" aria-label="La fosse pédologique creusée sur la parcelle"></div>
+
+    <section class="blocDouble apparait">
+      <div class="blocTexte">
+        <h2>Creuser et observer</h2>
+        <p>Emplacement, dimensions, sécurité et lecture du profil.</p>
+        <a class="boutonTerre" href="https://www.gissol.fr/" target="_blank" rel="noopener">Consulter la ressource</a>
+      </div>
+      <div class="capsule">
+        <video controls preload="metadata" aria-label="Capsule vidéo : la réalisation de la fosse pédologique">
+          <source src="../videos/fosse.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section class="sectionHorizons">
+      <h2 class="titreSection apparait">Les horizons</h2>
+      <article class="ligneHorizon apparait">
+        <div class="echantillon echantillonUn"></div>
+        <div class="texteHorizon">
+          <h3>Horizon 1</h3>
+          <p>Profondeur : 0 — 7 cm. Couleur, texture, structure, racines.</p>
+        </div>
+        <div class="photoHorizon photoHorizon1" role="img" aria-label="Photo de l'horizon 1 de la fosse pédologique"></div>
+      </article>
+      <article class="ligneHorizon apparait">
+        <div class="echantillon echantillonDeux"></div>
+        <div class="texteHorizon">
+          <h3>Horizon 2</h3>
+          <p>Profondeur : 7 — 37 cm. Couleur, texture, structure, racines.</p>
+        </div>
+        <div class="photoHorizon photoHorizon2" role="img" aria-label="Photo de l'horizon 2 de la fosse pédologique"></div>
+      </article>
+      <article class="ligneHorizon apparait">
+        <div class="echantillon echantillonTrois"></div>
+        <div class="texteHorizon">
+          <h3>Horizon 3</h3>
+          <p>Profondeur : 38 — 50 cm. Couleur, texture, structure, racines.</p>
+        </div>
+        <div class="photoHorizon photoHorizon3" role="img" aria-label="Photo de l'horizon 3 de la fosse pédologique"></div>
+      </article>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="piedPage">
+    <p class="logoPied">CartoDrone</p>
+    <p class="textePied">Brief 3, décembre 2026. Salia Abdallah Kamagate</p>
   </footer>
+
+  <button id="boutonHaut" class="boutonHaut" type="button">Haut de page</button>
 </body>
 </html>

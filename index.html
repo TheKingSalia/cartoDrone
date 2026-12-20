@@ -10,34 +10,96 @@
   <script src="js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="index.html" aria-current="page">Accueil</a></li>
+  <header id="enTete" class="enTete">
+    <a class="logo" href="index.html">CartoDrone</a>
+    <button id="boutonMenu" class="boutonMenu" type="button" aria-expanded="false">Menu</button>
+
+    <nav class="menuPrincipal" aria-label="Menu principal">
+      <ul class="liensGauche">
         <li><a href="pages/cartographie.html">Cartographie</a></li>
-        <li><a href="pages/fosse.html">Fosse pédologique</a></li>
-        <li><a href="pages/analyses.html">Analyses du sol</a></li>
+        <li><a href="pages/fosse.html">Fosse</a></li>
+        <li><a href="pages/analyses.html">Analyses</a></li>
         <li><a href="pages/recommandation.html">Recommandation</a></li>
+      </ul>
+      <ul class="liensDroite">
         <li><a href="pages/a-propos.html">À propos</a></li>
         <li><a href="pages/contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <h1>CartoDrone</h1>
+  <div id="voileMenu" class="voileMenu"></div>
 
-    <!-- TODO :
-      Présentez le projet et son intérêt : à quoi sert ce site, pour qui
-      (futurs élèves du cours de pédologie, agriculteurs), ce qu'on y apprend.
-      Donnez un accès direct aux trois catégories (cartographie, fosse,
-      analyses du sol) et à l'outil de recommandation.
-    -->
+  <main>
+    <section id="sectionAccueil" class="sectionAccueil">
+      <video class="sectionVideo" autoplay muted loop playsinline>
+        <source src="videos/videoaccueil.mp4" type="video/mp4">
+      </video>
+      <div class="sectionVoile"></div>
+      <div class="sectionContenu">
+        <h1>Lire la terre<br>avant de semer</h1>
+        <a class="boutonBlanc" href="pages/recommandation.html">Tester une culture</a>
+      </div>
+      <span class="indiceScroll">Défiler</span>
+    </section>
+
+    <section class="sectionCategories">
+      <div class="enTeteSection apparait">
+        <h2>Trois manières de connaître<br>une même parcelle</h2>
+        <p>Vue du ciel, en coupe et au laboratoire : le parcours suivi sur notre terrain.</p>
+      </div>
+
+      <div class="fenetreCartes apparait">
+        <div class="listeCartes">
+          <a class="carte carteGrande" href="pages/cartographie.html">
+            <div class="carteImage imageAerienne"></div>
+            <h3>Cartographie</h3>
+            <p>La parcelle vue et mesurée par drone.</p>
+          </a>
+          <a class="carte" href="pages/fosse.html">
+            <div class="carteImage imageFosse"></div>
+            <h3>Fosse pédologique</h3>
+            <p>Les horizons du sol, couche par couche.</p>
+          </a>
+          <a class="carte" href="pages/analyses.html">
+            <div class="carteImage imageAnalyses"></div>
+            <h3>Analyses du sol</h3>
+            <p>Ce que contient la terre.</p>
+          </a>
+          <a class="carte carteClone" href="pages/cartographie.html" aria-hidden="true" tabindex="-1">
+            <div class="carteImage imageAerienne"></div>
+            <h3>Cartographie</h3>
+            <p>La parcelle vue et mesurée par drone.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectionOutil">
+      <div class="outilContenu apparait">
+        <div class="outilTexte">
+          <h2>Que peut-on<br>cultiver ici ?</h2>
+          <p>Choisissez une culture et voyez les apports à prévoir pour la parcelle.</p>
+          <a class="boutonBlanc" href="pages/recommandation.html">Ouvrir l'outil</a>
+        </div>
+
+        <div class="carrousel">
+          <div class="pisteCarrousel">
+            <div class="slide slideUn"></div>
+            <div class="slide slideDeux"></div>
+            <div class="slide slideTrois"></div>
+            <div class="slide slideQuatre"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · SALIA ABDALLAH KAMAGATE</p>
+  <footer class="piedPage">
+    <p class="logoPied">CartoDrone</p>
+    <p class="textePied">Brief 3, décembre 2026. Salia Abdallah Kamagate</p>
   </footer>
+
+  <button id="boutonHaut" class="boutonHaut" type="button">Haut de page</button>
 </body>
 </html>

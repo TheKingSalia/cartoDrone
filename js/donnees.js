@@ -51,9 +51,73 @@ const besoinsCultures = [
     matiereOrganiqueMin: 2,          // nombre : matière organique minimale, en %
     textures: ["sablo-limoneuse", "limoneuse", "limono-argileuse"], // textures favorables
     aVerifier: true,                 // booléen : passez à false une fois les valeurs vérifiées
-    source: "À compléter (fiche technique, cours AG4…)" // texte : d'où viennent ces valeurs
+    source: "internet" // texte : d'où viennent ces valeurs
+  }
+  ,
+  {
+    id: "manioc",
+    nom: "Manioc",
+    nomScientifique: "Manihot esculenta",
+    rendementVise: 15,
+    phMin: 5,
+    phMax: 7.5,
+    azote: 60,
+    phosphore: 30,
+    potassium: 100,
+    matiereOrganiqueMin: 1.5,
+    textures: ["sableuse", "sablo-limoneuse", "limoneuse"],
+    aVerifier: true,
+    source: "internet"
+  },
+  {
+    id: "riz",
+    nom: "Riz",
+    nomScientifique: "Oryza sativa",
+    rendementVise: 3,
+    phMin: 5,
+    phMax: 7,
+    azote: 80,
+    phosphore: 40,
+    potassium: 40,
+    matiereOrganiqueMin: 2,
+    textures: ["limoneuse", "limono-argileuse", "argileuse"],
+    aVerifier: true,
+    source: "internet"
+  },
+  {
+    id: "igname",
+    nom: "Igname",
+    nomScientifique: "Dioscorea",
+    rendementVise: 12,
+    phMin: 5.5,
+    phMax: 7,
+    azote: 60,
+    phosphore: 30,
+    potassium: 100,
+    matiereOrganiqueMin: 2,
+    textures: ["sablo-limoneuse", "limoneuse"],
+    aVerifier: true,
+    source: "internet"
+  },
+  {
+    id: "arachide",
+    nom: "Arachide",
+    nomScientifique: "Arachis hypogaea",
+    rendementVise: 1.5,
+    phMin: 5.5,
+    phMax: 7,
+    azote: 20,
+    phosphore: 40,
+    potassium: 40,
+    matiereOrganiqueMin: 1.5,
+    textures: ["sableuse", "sablo-limoneuse", "limoneuse"],
+    aVerifier: true,
+    source: "internet"
   }
 
-  // TODO : ajoutez vos cultures ici, avec exactement les mêmes champs et les mêmes unités.
+    // TODO : ajoutez vos cultures ici, avec exactement les mêmes champs et les mêmes unités.
   // N'oubliez pas la virgule entre deux objets du tableau.
 ];
+
+
+

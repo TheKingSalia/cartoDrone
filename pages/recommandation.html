@@ -10,36 +10,83 @@
   <script src="../js/donnees.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
-<body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
+<body class="pageInterieure">
+  <header id="enTete" class="enTete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <button id="boutonMenu" class="boutonMenu" type="button" aria-expanded="false">Menu</button>
+
+    <nav class="menuPrincipal" aria-label="Menu principal">
+      <ul class="liensGauche">
         <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
+        <li><a href="fosse.html">Fosse</a></li>
+        <li><a href="analyses.html">Analyses</a></li>
         <li><a href="recommandation.html" aria-current="page">Recommandation</a></li>
+      </ul>
+      <ul class="liensDroite">
         <li><a href="a-propos.html">À propos</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <h1>Outil de recommandation de cultures</h1>
+  <div id="voileMenu" class="voileMenu"></div>
 
-    <!-- TODO :
-      L'utilisateur choisit une culture. La page lui indique :
-      - si la culture peut réussir ou non dans les conditions actuelles du sol ;
-      - les quantités de chaque élément à ajouter (par hectare et pour la parcelle).
-      Les données sont dans js/donnees.js (chargé avant script.js, voir le <head>),
-      la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
-    -->
+  <main class="contenuPage">
+    <div class="enTeteCentre apparait">
+      <h1>Quelle culture<br>pour ce sol ?</h1>
+      <p>Choisissez une culture pour comparer ses besoins à nos analyses.</p>
+    </div>
+
+    <div id="listeCultures" class="listeCultures"></div>
+
+    <section id="panneauResultat" class="panneauResultat cache" aria-live="polite">
+      <div class="resultatGauche">
+        <h2 id="resultatNom"></h2>
+        <p id="resultatLatin" class="resultatLatin"></p>
+        <p id="resultatVerdict" class="resultatVerdict"></p>
+        <ul id="resultatRaisons" class="resultatRaisons"></ul>
+        <p id="resultatNote" class="resultatNote"></p>
+        <div class="illustrationRecolte" role="img" aria-label="Illustration d'une récolte"></div>
+      </div>
+
+      <div class="resultatDroite">
+        <table class="tableApports">
+          <caption class="invisible">Quantités à ajouter pour la culture choisie</caption>
+          <thead>
+            <tr><th scope="col">Élément</th><th scope="col">Par hectare</th><th scope="col">Pour la parcelle</th></tr>
+          </thead>
+          <tbody>
+            <tr data-element="azote">
+              <th scope="row">Azote (N)</th>
+              <td class="valeurHectare">—</td>
+              <td class="valeurParcelle">—</td>
+            </tr>
+            <tr data-element="phosphore">
+              <th scope="row">Phosphore (P2O5)</th>
+              <td class="valeurHectare">—</td>
+              <td class="valeurParcelle">—</td>
+            </tr>
+            <tr data-element="potassium">
+              <th scope="row">Potassium (K2O)</th>
+              <td class="valeurHectare">—</td>
+              <td class="valeurParcelle">—</td>
+            </tr>
+            <tr data-element="matiereOrganique">
+              <th scope="row">Matière organique</th>
+              <td class="valeurHectare">—</td>
+              <td class="valeurParcelle">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="piedPage">
+    <p class="logoPied">CartoDrone</p>
+    <p class="textePied">Brief 3, décembre 2026. Salia Abdallah Kamagate</p>
   </footer>
+
+  <button id="boutonHaut" class="boutonHaut" type="button">Haut de page</button>
 </body>
 </html>

@@ -9,34 +9,64 @@
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
-<body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
+<body class="pageInterieure">
+  <header id="enTete" class="enTete">
+    <a class="logo" href="../index.html">CartoDrone</a>
+    <button id="boutonMenu" class="boutonMenu" type="button" aria-expanded="false">Menu</button>
+
+    <nav class="menuPrincipal" aria-label="Menu principal">
+      <ul class="liensGauche">
         <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
+        <li><a href="fosse.html">Fosse</a></li>
+        <li><a href="analyses.html">Analyses</a></li>
         <li><a href="recommandation.html">Recommandation</a></li>
+      </ul>
+      <ul class="liensDroite">
         <li><a href="a-propos.html" aria-current="page">À propos</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <h1>À propos</h1>
+  <div id="voileMenu" class="voileMenu"></div>
 
-    <!-- TODO :
-      Présentez-vous, le contexte du projet (formation, cours de pédologie),
-      les partenaires du terrain, les sources de vos données et les crédits
-      des images et des vidéos.
-    -->
+  <main class="contenuPage">
+    <div class="enTetePage apparait">
+      <h1>Le terrain et nous</h1>
+      <p>Pourquoi ce projet, et pour les futurs élèves.</p>
+    </div>
+    <div class="grandePhoto photoAPropos apparait" role="img" aria-label="Le terrain où CartoDrone a été réalisé"></div>
+
+    <section class="blocDouble apparait">
+      <div class="blocTexte">
+        <h2>Le projet et son auteur</h2>
+        <p>Salia Abdallah Kamagate</p>
+        <p>Contexte de la formation et du cours de pédologie, à compléter.</p>
+      </div>
+      <div class="portrait" role="img" aria-label="Portrait de l'auteur ou photo d'équipe"></div>
+    </section>
+
+    <section class="cartesInfo apparait">
+      <article class="carteInfo">
+        <h3>Partenaires</h3>
+        <p>PAGADJOUFOUGOU ABDOULAYE</p>
+      </article>
+      <article class="carteInfo">
+        <h3>Sources</h3>
+        <p>Aucune tchai</p>
+      </article>
+      <article class="carteInfo">
+        <h3>Crédits</h3>
+        <p>Aucun ho</p>
+      </article>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="piedPage">
+    <p class="logoPied">CartoDrone</p>
+    <p class="textePied">Brief 3, décembre 2026. Salia Abdallah Kamagate</p>
   </footer>
+
+  <button id="boutonHaut" class="boutonHaut" type="button">Haut de page</button>
 </body>
 </html>
